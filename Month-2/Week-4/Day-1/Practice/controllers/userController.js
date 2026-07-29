@@ -36,12 +36,14 @@ exports.createUser = async (req, res) => {
 exports.loginUser = async (req, res) => {
   try {
     const { email, password } = req.body;
+     console.log("Email from request:", email);
     if (!email || !password) {
       return res
         .status(500)
         .json({ success: false, message: "KINDLY FILL ALL THE FIELD" })
     }
     const existingUser = await User.findOne({ email });
+     console.log("User found:", existingUser);
 
     if (existingUser) {
       bcrypt.compare(
@@ -53,11 +55,11 @@ exports.loginUser = async (req, res) => {
                 userId: existingUser._id,
               },
               process.env.SECRET_KEY,
-              { expiresIn: "1h" },
+              // { expiresIn: "1h" },
             );
             return res
               .status(200)
-              .json({ success: false, message: "LOGIN SUCCESS", token });
+              .json({ success:true, message: "LOGIN SUCCESS", token });
           } else {
             return res
               .status(404)
